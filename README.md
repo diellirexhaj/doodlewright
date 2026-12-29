@@ -96,7 +96,7 @@ The Godot file was loaded in Godot 4.8, and every frame was compared with its si
 - **White chalk on black paper.** The program looks for dark on light.
 - **Draw.** There is no brush. A line that is missing has to be fixed in another program.
 - Closed outlines with a large gap are not filled. Raise *Close gaps up to*, or close the line on paper.
-- Only Windows 11 has been tried. Linux and macOS may work, but nobody has checked.
+- Only Windows 11 has been tried by hand. On Linux the automatic tests also drive the window, on a virtual screen. On macOS the tests pass, but nobody has looked at the window.
 
 ## Other tools
 
