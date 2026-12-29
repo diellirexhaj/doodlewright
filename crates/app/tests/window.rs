@@ -4,7 +4,8 @@
 use std::path::Path;
 use std::process::Command;
 
-fn play(folder: &Path, script: &str) {
+/// False when there was nothing to draw with.
+fn play(folder: &Path, script: &str) -> bool {
     let file = folder.join("steps.txt");
     let place = folder.to_string_lossy().replace('\\', "/");
     std::fs::write(&file, script.replace("DIR", &place)).unwrap();
@@ -13,9 +14,10 @@ fn play(folder: &Path, script: &str) {
     if !out.status.success() && said.is_empty() && !errors.contains("panicked") {
         assert!(std::env::var_os("DOODLEWRIGHT_NEEDS_WINDOW").is_none(), "{errors}");
         eprintln!("not tested, there is no graphics card: {errors}");
-        return;
+        return false;
     }
     assert!(out.status.success(), "{said}\n{errors}");
+    true
 }
 
 #[test]
@@ -23,7 +25,7 @@ fn frames_are_corrected_by_hand() {
     let dir = tempfile::tempdir().unwrap();
     std::fs::write(dir.path().join("page.jpg"), doodlewright_sample::page_photo(3000).jpeg()).unwrap();
     // The places are those of the drawings on the page in a window of 1360 x 860.
-    play(
+    let drawn = play(
         dir.path(),
         "
         expect From paper to game
@@ -87,7 +89,7 @@ fn frames_are_corrected_by_hand() {
         expect From paper to game
         ",
     );
-    assert!(dir.path().join("a.doodle").is_file());
+    assert!(!drawn || dir.path().join("a.doodle").is_file());
 }
 
 #[test]
@@ -98,7 +100,7 @@ fn from_photos_to_files() {
         std::fs::write(dir.path().join(format!("hero_{}.jpg", i + 1)), p.jpeg()).unwrap();
     }
     std::fs::write(dir.path().join("zz.jpg"), "not a photo").unwrap();
-    play(
+    let drawn = play(
         dir.path(),
         "
         drop DIR
@@ -139,7 +141,7 @@ fn from_photos_to_files() {
         ",
     );
     let out = dir.path().join("out");
-    if out.exists() {
+    if drawn {
         for f in ["hero_01.png", "hero_02.png", "hero.png", "hero.json", "hero.tres"] {
             assert!(out.join(f).is_file(), "{f}");
         }
