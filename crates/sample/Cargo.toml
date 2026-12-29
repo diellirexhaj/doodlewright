@@ -1,0 +1,16 @@
+[package]
+name = "doodlewright-sample"
+description = "Draws on made-up paper and photographs it with a made-up phone, for the example and the tests"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png"] }
+rayon = "1"
+
+[lints]
+workspace = true

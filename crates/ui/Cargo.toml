@@ -1,0 +1,20 @@
+[package]
+name = "doodlewright-ui"
+description = "The window: photos, cut-outs, onion skin and animation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+doodlewright-engine = { path = "../engine" }
+doodlewright-sample = { path = "../sample" }
+egui = { version = "0.37.0", default-features = false, features = ["default_fonts"] }
+rayon = "1"
+rfd = "0.18.0"
+serde_json = "1"
+
+[lints]
+workspace = true
